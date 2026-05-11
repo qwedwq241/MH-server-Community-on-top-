@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل سيرفر MH</title>
+    <meta name="description" content="تعرف على جميع تفاصيل سيرفر MH - القنوات النصية والصوتية ونظام الرتب">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Poppins:wght@400;600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .info-page { max-width: 900px; margin: 0 auto; padding: 120px 24px 60px; }
+
+        .info-hero { text-align: center; margin-bottom: 60px; }
+        .info-hero h1 {
+            font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .info-hero p { color: var(--text-secondary); font-size: 1.1rem; line-height: 1.8; max-width: 600px; margin: 0 auto; }
+        .info-hero p strong { color: var(--accent-purple); font-weight: 700; }
+
+        .info-section { margin-bottom: 48px; }
+        .info-section-header {
+            display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
+            padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle);
+        }
+        .info-section-header i {
+            font-size: 20px; width: 40px; height: 40px; border-radius: var(--radius-md);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .info-section-header.text-channels i { background: rgba(168,85,247,0.12); color: var(--accent-purple); }
+        .info-section-header.voice-channels i { background: rgba(34,197,94,0.12); color: var(--accent-green); }
+        .info-section-header h2 { font-size: 1.4rem; font-weight: 700; }
+
+        .channels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+        .channel-card {
+            background: var(--bg-card); border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md); padding: 20px; transition: all 0.3s;
+            position: relative; overflow: hidden;
+        }
+        .channel-card::before {
+            content: ''; position: absolute; top: 0; right: 0; width: 3px; height: 100%;
+            background: linear-gradient(180deg, var(--accent-purple), var(--accent-cyan));
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .channel-card:hover { border-color: var(--border-hover); transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.2); }
+        .channel-card:hover::before { opacity: 1; }
+        .channel-card h4 {
+            font-size: 1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;
+            font-family: var(--font-en), var(--font-ar);
+        }
+        .channel-card p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; }
+
+        .voice-info {
+            background: rgba(34,197,94,0.05); border: 1px solid rgba(34,197,94,0.15);
+            border-radius: var(--radius-lg); padding: 28px;
+        }
+        .voice-info p { color: var(--text-secondary); font-size: 1.05rem; line-height: 1.9; }
+        .voice-info strong { color: #ef4444; }
+
+        .back-link {
+            display: inline-flex; align-items: center; gap: 8px; color: var(--text-secondary);
+            text-decoration: none; font-size: 14px; padding: 8px 16px; border-radius: var(--radius-full);
+            border: 1px solid var(--border-subtle); transition: all 0.3s;
+        }
+        .back-link:hover { color: var(--text-primary); border-color: var(--accent-purple); background: rgba(168,85,247,0.05); }
+    </style>
+</head>
+<body>
+    <div id="cursor-glow"></div>
+    <div class="noise-overlay"></div>
+    <div class="bg-gradient-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <nav id="main-nav">
+        <div class="nav-inner">
+            <div class="logo">
+                <span class="mh-text">MH</span>
+                <span class="logo-dot"></span>
+            </div>
+            <div class="nav-actions">
+                <a href="index.html" class="back-link">
+                    العودة للرئيسية <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="info-page">
+        <div class="info-hero reveal-up">
+            <h1>تفاصيل السيرفر</h1>
+            <p>سيرفر <strong>MH</strong> هو مجتمعك الثاني! صممناه ليكون المكان الأفضل للاسترخاء، اللعب، ومشاركة إبداعاتك مع الأصدقاء. نحن نتميز بتنظيم احترافي للرومات لتناسب جميع اهتماماتك.</p>
+        </div>
+
+        <div class="info-section reveal-up" style="animation-delay: 0.1s;">
+            <div class="info-section-header text-channels">
+                <i class="fas fa-hashtag"></i>
+                <h2>رومات السيرفر الأساسية (Public)</h2>
+            </div>
+            <div class="channels-grid">
+                <div class="channel-card">
+                    <h4><i class="fas fa-comments" style="color: #06b6d4;"></i> Chat • دردشة</h4>
+                    <p>الروم الرئيسي للسوالف، التعرف على الأعضاء، والتفاعل اليومي.</p>
+                </div>
+                <div class="channel-card">
+                    <h4><i class="fas fa-globe" style="color: #22c55e;"></i> English</h4>
+                    <p>روم مخصص للتحدث وممارسة اللغة الإنجليزية بحرية.</p>
+                </div>
+                <div class="channel-card">
+                    <h4><i class="fas fa-terminal" style="color: #ef4444;"></i> CMD • أوامر</h4>
+                    <p>مكان مخصص لأوامر البوتات، تشغيل الأغاني، ومعرفة مستواك.</p>
+                </div>
+                <div class="channel-card">
+                    <h4><i class="fas fa-face-laugh-squint" style="color: #eab308;"></i> Memes • ميمز</h4>
+                    <p>أفضل الصور والمقاطع المضحكة لنجعل يومك أفضل!</p>
+                </div>
+                <div class="channel-card">
+                    <h4><i class="fas fa-video" style="color: #ef4444;"></i> Videos • مقاطع</h4>
+                    <p>شارك لقطات لعبك الأسطورية ومقاطعك المفضلة.</p>
+                </div>
+                <div class="channel-card">
+                    <h4><i class="fas fa-palette" style="color: #a855f7;"></i> Art • رسم</h4>
+                    <p>مساحة إبداعية لتشاركنا رسوماتك وتصاميمك الفنية الفخمة.</p>
+                </div>
+                <div class="channel-card">
+                    <h4><i class="fas fa-gamepad" style="color: #f97316;"></i> Games • ألعاب</h4>
+                    <p>للبحث عن فريق، ونقاشات حول أحدث وأقوى الألعاب.</p>
+                </div>
+                <div class="channel-card">
+                    <h4><i class="fas fa-ticket" style="color: #3b82f6;"></i> Ticket • تكت</h4>
+                    <p>تواصل مع الإدارة لحل المشاكل أو تقديم الاقتراحات بسرعة وسرية.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section reveal-up" style="animation-delay: 0.2s;">
+            <div class="info-section-header voice-channels">
+                <i class="fas fa-volume-up"></i>
+                <h2>الرومات الصوتية (Voice Channels)</h2>
+            </div>
+            <div class="voice-info">
+                <p>يحتوي السيرفر على رومات صوتية <strong>(LIVE)</strong> نشطة جداً! بجودة خرافية وبدون أي تقطيع. سواء كنت تلعب مع تيم، أو تبث شاشتك (Screensharing) للأصدقاء، أو ترغب في الاستماع للأغاني والفعاليات، نظام الرومات لدينا مرن ومصمم لراحتك.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Cursor glow
+        const cursorGlow = document.getElementById('cursor-glow');
+        let mx = 0, my = 0, gx = 0, gy = 0;
+        document.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; });
+        function animate() {
+            gx += (mx - gx) * 0.15; gy += (my - gy) * 0.15;
+            if (cursorGlow) { cursorGlow.style.left = gx + 'px'; cursorGlow.style.top = gy + 'px'; }
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // Nav scroll
+        const nav = document.getElementById('main-nav');
+        window.addEventListener('scroll', () => { if (nav) nav.classList.toggle('scrolled', window.scrollY > 50); });
+
+        // Reveal
+        const els = document.querySelectorAll('.reveal-up');
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    const d = parseFloat(e.target.style.animationDelay || '0') * 1000;
+                    setTimeout(() => e.target.classList.add('visible'), d);
+                    obs.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        els.forEach(el => obs.observe(el));
+    </script>
+</body>
+</html>

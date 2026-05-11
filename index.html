@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MH Community - السيرفر الأسطوري</title>
+    <meta name="description" content="انضم لمجتمع MH الأسطوري - أفضل سيرفر ديسكورد عربي للقيمرز والأصدقاء. فعاليات يومية، ألعاب، وأجواء ممتعة!">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Poppins:wght@400;600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!-- Ambient Effects -->
+    <div id="cursor-glow"></div>
+    <div class="noise-overlay"></div>
+    <div class="bg-gradient-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <div id="particles-container"></div>
+
+    <!-- Fullscreen Invite Redirect Overlay -->
+    <div id="invite-overlay" class="invite-overlay hidden">
+        <div class="invite-content">
+            <div class="loading-ring">
+                <i class="fab fa-discord fa-3x" style="color: var(--accent-cyan);"></i>
+            </div>
+            <h2 style="margin-top: 30px; font-size: 2rem; background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">جاري الاتصال بسيرفر MH...</h2>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <p class="status-text" id="status-text">جارٍ المصادقة مع ديسكورد...</p>
+        </div>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- Navigation -->
+    <nav id="main-nav">
+        <div class="nav-inner">
+            <div class="logo">
+                <span class="mh-text">MH</span>
+                <span class="logo-dot"></span>
+            </div>
+            <div class="nav-links">
+                <a href="#hero" class="nav-link active">الرئيسية</a>
+                <a href="#features" class="nav-link">المميزات</a>
+                <a href="#games" class="nav-link">الألعاب</a>
+                <a href="#stats" class="nav-link">الإحصائيات</a>
+            </div>
+            <div class="nav-actions">
+                <div class="server-stats-nav">
+                    <span class="online-badge"><span class="pulse-dot"></span> 22 Online</span>
+                    <span class="members-badge"><i class="fas fa-users"></i> 99 Members</span>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="#hero" class="mobile-link">الرئيسية</a>
+        <a href="#features" class="mobile-link">المميزات</a>
+        <a href="#games" class="mobile-link">الألعاب</a>
+        <a href="#stats" class="mobile-link">الإحصائيات</a>
+        <a href="https://discord.gg/n5wqHxFK" target="_blank" class="mobile-link join">
+            <i class="fab fa-discord"></i> انضم الآن
+        </a>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <div class="badge-pill reveal-up">
+                    <i class="fas fa-crown"></i>
+                    <span>Est. January 2026</span>
+                    <div class="badge-shine"></div>
+                </div>
+
+                <h1 class="hero-title reveal-up" style="animation-delay: 0.1s;">
+                    <span class="title-line">مجتمع</span>
+                    <span class="title-gradient">MH</span>
+                    <span class="title-line">الأسطوري</span>
+                </h1>
+
+                <p class="hero-subtitle reveal-up" style="animation-delay: 0.2s;">
+                    المكان الأمثل لتجمع القيمرز ومحبي السوالف! 
+                    <span class="highlight">سيرفر ممتع للأصدقاء</span> 
+                    للتعرف على أشخاص جدد، والاستمتاع بأقوى الفعاليات اليومية.
+                </p>
+
+                <div class="tags reveal-up" style="animation-delay: 0.3s;">
+                    <span class="tag"><i class="fas fa-users"></i> Community</span>
+                    <span class="tag"><i class="fas fa-gamepad"></i> Gaming</span>
+                    <span class="tag"><i class="fas fa-tv"></i> Anime</span>
+                    <span class="tag"><i class="fas fa-mug-hot"></i> Chilling</span>
+                    <span class="tag"><i class="fas fa-user-group"></i> Friends</span>
+                </div>
+
+                <div class="action-buttons reveal-up" style="animation-delay: 0.4s;">
+                    <a href="https://discord.gg/n5wqHxFK" target="_blank" class="btn-primary" id="join-server-btn">
+                        <span class="btn-bg"></span>
+                        <i class="fab fa-discord"></i>
+                        <span>Go to Server</span>
+                        <i class="fas fa-arrow-left btn-arrow"></i>
+                    </a>
+                    <a href="info.html" class="btn-secondary">
+                        <span>مزيد من المعلومات</span>
+                        <i class="fas fa-info-circle"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-visual reveal-up" style="animation-delay: 0.5s;">
+                <div class="discord-mockup">
+                    <div class="mockup-header">
+                        <div class="mockup-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span class="mockup-title">MH Community</span>
+                    </div>
+                    <div class="mockup-body">
+                        <div class="mockup-channel active"><i class="fas fa-hashtag"></i> دردشة</div>
+                        <div class="mockup-channel"><i class="fas fa-hashtag"></i> ألعاب</div>
+                        <div class="mockup-channel"><i class="fas fa-hashtag"></i> ميمز</div>
+                        <div class="mockup-channel voice"><i class="fas fa-volume-up"></i> LIVE 🔴</div>
+                        <div class="mockup-users">
+                            <div class="mockup-user online"><span class="avatar">M</span> Mhmd</div>
+                            <div class="mockup-user online"><span class="avatar" style="background: var(--accent-cyan);">A</span> Ali</div>
+                            <div class="mockup-user"><span class="avatar" style="background: #f99e1a;">S</span> Salem</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features-section">
+            <div class="section-header">
+                <span class="section-badge reveal-up">✨ المميزات</span>
+                <h2 class="section-title reveal-up">ليش تنضم لسيرفر MH؟</h2>
+                <p class="section-desc reveal-up">كل اللي تحتاجه في مكان واحد</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card reveal-up" style="animation-delay: 0.1s;">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon"><i class="fas fa-laugh-beam"></i></div>
+                    </div>
+                    <h3>متعة وأصدقاء</h3>
+                    <p>أفضل سيرفر ممتع للأصدقاء وتكوين علاقات حقيقية مع ناس تشبهك.</p>
+                </div>
+                <div class="feature-card reveal-up" style="animation-delay: 0.2s;">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                    </div>
+                    <h3>رومات صوتية</h3>
+                    <p>أعلى جودة صوت بدون لاق مع بث شاشة وفعاليات صوتية يومية.</p>
+                </div>
+                <div class="feature-card reveal-up" style="animation-delay: 0.3s;">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    </div>
+                    <h3>إدارة قوية</h3>
+                    <p>بيئة آمنة وخالية من المشاكل مع فريق إدارة نشط ومتفاعل 24/7.</p>
+                </div>
+                <div class="feature-card reveal-up" style="animation-delay: 0.4s;">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon"><i class="fas fa-calendar-star"></i></div>
+                    </div>
+                    <h3>فعاليات يومية</h3>
+                    <p>مسابقات، تحديات، وجوائز حصرية كل أسبوع تنتظرك!</p>
+                </div>
+                <div class="feature-card reveal-up" style="animation-delay: 0.5s;">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon"><i class="fas fa-robot"></i></div>
+                    </div>
+                    <h3>بوتات متطورة</h3>
+                    <p>أقوى البوتات لتشغيل الأغاني، نظام مستويات، وأوامر ممتعة.</p>
+                </div>
+                <div class="feature-card reveal-up" style="animation-delay: 0.6s;">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon"><i class="fas fa-palette"></i></div>
+                    </div>
+                    <h3>مساحة إبداعية</h3>
+                    <p>شارك رسوماتك، تصاميمك، ومقاطعك مع مجتمع يقدر الإبداع.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Games Section -->
+        <section id="games" class="games-section">
+            <div class="section-header">
+                <span class="section-badge reveal-up">🎮 الألعاب</span>
+                <h2 class="section-title reveal-up">أقوى الألعاب التي نلعبها</h2>
+                <p class="section-desc reveal-up">كل ألعابك المفضلة موجودة هنا، ابحث عن تيمك وابدأ اللعب!</p>
+            </div>
+
+            <div class="games-grid">
+                <div class="game-card reveal-up" style="--game-color: #ff4655; --game-glow: rgba(255,70,85,0.3);">
+                    <div class="game-icon"><i class="fas fa-crosshairs"></i></div>
+                    <h3>Valorant</h3>
+                    <span class="game-tag">FPS</span>
+                </div>
+                <div class="game-card reveal-up" style="--game-color: #f99e1a; --game-glow: rgba(249,158,26,0.3);">
+                    <div class="game-icon"><i class="fas fa-crosshairs"></i></div>
+                    <h3>Overwatch 2</h3>
+                    <span class="game-tag">FPS</span>
+                </div>
+                <div class="game-card reveal-up" style="--game-color: #e2e2e2; --game-glow: rgba(226,226,226,0.3);">
+                    <div class="game-icon"><i class="fas fa-cube"></i></div>
+                    <h3>Roblox</h3>
+                    <span class="game-tag">Sandbox</span>
+                </div>
+                <div class="game-card reveal-up" style="--game-color: #ffb800; --game-glow: rgba(255,184,0,0.3);">
+                    <div class="game-icon"><i class="fas fa-gun"></i></div>
+                    <h3>Call of Duty</h3>
+                    <span class="game-tag">FPS</span>
+                </div>
+                <div class="game-card reveal-up" style="--game-color: #0085ff; --game-glow: rgba(0,133,255,0.3);">
+                    <div class="game-icon"><i class="fas fa-car"></i></div>
+                    <h3>Rocket League</h3>
+                    <span class="game-tag">Sports</span>
+                </div>
+                <div class="game-card reveal-up" style="--game-color: #55ff55; --game-glow: rgba(85,255,85,0.3);">
+                    <div class="game-icon"><i class="fas fa-cubes"></i></div>
+                    <h3>Minecraft</h3>
+                    <span class="game-tag">Sandbox</span>
+                </div>
+                <div class="game-card reveal-up" style="--game-color: #52b72f; --game-glow: rgba(82,183,47,0.3);">
+                    <div class="game-icon"><i class="fas fa-car-side"></i></div>
+                    <h3>GTA V / FiveM</h3>
+                    <span class="game-tag">RPG</span>
+                </div>
+                <div class="game-card reveal-up" style="--game-color: #c89b3c; --game-glow: rgba(200,155,60,0.3);">
+                    <div class="game-icon"><i class="fas fa-dragon"></i></div>
+                    <h3>League of Legends</h3>
+                    <span class="game-tag">MOBA</span>
+                </div>
+                <div class="game-card reveal-up" style="--game-color: #cd3333; --game-glow: rgba(205,51,51,0.3);">
+                    <div class="game-icon"><i class="fas fa-meteor"></i></div>
+                    <h3>Apex Legends</h3>
+                    <span class="game-tag">BR</span>
+                </div>
+                <div class="game-card reveal-up" style="--game-color: #9d4dbb; --game-glow: rgba(157,77,187,0.3);">
+                    <div class="game-icon"><i class="fas fa-hammer"></i></div>
+                    <h3>Fortnite</h3>
+                    <span class="game-tag">BR</span>
+                </div>
+                <div class="game-card reveal-up" style="--game-color: #8b0000; --game-glow: rgba(139,0,0,0.3);">
+                    <div class="game-icon"><i class="fas fa-ghost"></i></div>
+                    <h3>Fear to Fathom</h3>
+                    <span class="game-tag">Horror</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section id="stats" class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card reveal-up">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-number" data-target="99">0</div>
+                    <div class="stat-label">عضو نشط</div>
+                </div>
+                <div class="stat-card reveal-up" style="animation-delay: 0.1s;">
+                    <div class="stat-icon"><i class="fas fa-gamepad"></i></div>
+                    <div class="stat-number" data-target="11">0</div>
+                    <div class="stat-label">لعبة مدعومة</div>
+                </div>
+                <div class="stat-card reveal-up" style="animation-delay: 0.2s;">
+                    <div class="stat-icon"><i class="fas fa-hashtag"></i></div>
+                    <div class="stat-number" data-target="15">0</div>
+                    <div class="stat-label">قناة متنوعة</div>
+                </div>
+                <div class="stat-card reveal-up" style="animation-delay: 0.3s;">
+                    <div class="stat-icon"><i class="fas fa-bolt"></i></div>
+                    <div class="stat-number" data-target="24">0</div>
+                    <div class="stat-label">ساعة نشاط</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="cta-content reveal-up">
+                <h2>جاهز تنضم لنا؟</h2>
+                <p>لا تفوت الفرصة! انضم لأفضل مجتمع عربي على ديسكورد الحين.</p>
+                <a href="https://discord.gg/n5wqHxFK" target="_blank" class="btn-primary cta-btn" id="cta-join-btn">
+                    <span class="btn-bg"></span>
+                    <i class="fab fa-discord"></i>
+                    <span>انضم لسيرفر MH</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Social Media Section -->
+        <section id="socials" class="socials-section">
+            <div class="section-header">
+                <span class="section-badge reveal-up">📱 تابعنا</span>
+                <h2 class="section-title reveal-up">تابع صاحب السيرفر</h2>
+                <p class="section-desc reveal-up">تقدر تتابعنا على منصاتنا المختلفة!</p>
+            </div>
+            <div class="socials-grid">
+                <a href="https://discord.gg/n5wqHxFK" target="_blank" class="social-card social-discord reveal-up" style="animation-delay: 0.1s;">
+                    <div class="social-icon-wrap">
+                        <i class="fab fa-discord"></i>
+                    </div>
+                    <h3>Discord</h3>
+                    <p>انضم لسيرفر MH</p>
+                    <span class="social-arrow"><i class="fas fa-arrow-left"></i></span>
+                </a>
+                <a href="https://www.youtube.com/@mayosh1" target="_blank" class="social-card social-youtube reveal-up" style="animation-delay: 0.2s;">
+                    <div class="social-icon-wrap">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <h3>YouTube</h3>
+                    <p>@mayosh1</p>
+                    <span class="social-arrow"><i class="fas fa-arrow-left"></i></span>
+                </a>
+                <a href="https://www.tiktok.com/@mayoshh01" target="_blank" class="social-card social-tiktok reveal-up" style="animation-delay: 0.3s;">
+                    <div class="social-icon-wrap">
+                        <i class="fab fa-tiktok"></i>
+                    </div>
+                    <h3>TikTok</h3>
+                    <p>@mayoshh01</p>
+                    <span class="social-arrow"><i class="fas fa-arrow-left"></i></span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="footer-logo">MH</span>
+                    <p>صُنع بكل حب للاعبين العرب.</p>
+                </div>
+                <div class="footer-socials">
+                    <a href="https://discord.gg/n5wqHxFK" target="_blank" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                    <a href="https://www.youtube.com/@mayosh1" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.tiktok.com/@mayoshh01" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+                <div class="footer-links">
+                    <a href="#hero">الرئيسية</a>
+                    <a href="#features">المميزات</a>
+                    <a href="#games">الألعاب</a>
+                    <a href="info.html">التفاصيل</a>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 MH Community. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
